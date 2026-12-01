@@ -29,6 +29,9 @@ target host:
 iso:
     nix build .#packages.x86_64-linux.portable-iso
 
+hopper-iso:
+    nix build .#packages.aarch64-linux.hopper-iso
+
 sops-edit file:
     #!/usr/bin/env fish
     set config (mktemp)

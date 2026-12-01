@@ -6,6 +6,13 @@
     type = "darwin";
   };
 
+  hopper = {
+    user = "grace";
+    home = "/home/grace";
+    system = "aarch64-linux";
+    type = "nixos";
+  };
+
   "cs.purdue.edu" = {
     user = "yoder177";
     home = "/homes/yoder177";

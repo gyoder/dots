@@ -38,7 +38,7 @@ in
   environment.systemPackages = [
     pkgs.cage
     pkgs.foot
-    (pkgs.writeShellScriptBin "cage-foot" ''
+    (pkgs.writeShellScriptBin "foot-cage" ''
       exec ${pkgs.cage}/bin/cage -s -- ${pkgs.foot}/bin/foot --config=/etc/foot/foot.ini
     '')
   ];

@@ -15,6 +15,17 @@
     "flakes"
   ];
 
+  nix.linux-builder = {
+    enable = true;
+    config.virtualisation = {
+      cores = 4;
+      darwin-builder = {
+        diskSize = 61440;
+        memorySize = 8192;
+      };
+    };
+  };
+
   imports = [
     ../common.nix
     ../darwin.nix

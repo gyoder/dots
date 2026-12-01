@@ -11,5 +11,10 @@
       inetutils
       net-tools
     ]
-    ++ lib.optional (host.name != "knuth") pkgs.ghostty;
+    ++ lib.optional (
+      !(builtins.elem host.name [
+        "knuth"
+        "hopper"
+      ])
+    ) pkgs.ghostty;
 }

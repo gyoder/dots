@@ -1,16 +1,24 @@
-{ pkgs, ... }:
+{
+  host,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
-  home.packages = [ pkgs.ghostty.terminfo ];
+  home.packages = lib.optionals (host.system != "aarch64-darwin") [
+    pkgs.ghostty.terminfo
+  ];
 
   programs.ghostty = {
     enable = true;
 
-    package = pkgs.ghostty;
+    package = if host.system == "aarch64-darwin" then pkgs.ghostty-bin else pkgs.ghostty;
     enableFishIntegration = true;
 
     settings = {
-      env = [ "TERMINFO=${pkgs.ghostty.terminfo}/share/terminfo" ];
+      env = lib.optional (host.system != "aarch64-darwin")
+        "TERMINFO=${pkgs.ghostty.terminfo}/share/terminfo";
       clipboard-read = "allow";
       clipboard-write = "allow";
       copy-on-select = true;

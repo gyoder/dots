@@ -10,6 +10,11 @@
     homeDirectory = host.home;
   };
 
+  programs.direnv = lib.mkIf (host.name == "hopper") {
+    enable = true;
+    nix-direnv.enable = true;
+  };
+
   imports = [
     ./home/base.nix
     ./home/shell.nix
@@ -19,7 +24,12 @@
     ./home/vim.nix
     ./home/vcs.nix
   ]
-  ++ lib.optional (host.name != "knuth") ./home/wezterm.nix
+  ++ lib.optional (
+    !(builtins.elem host.name [
+      "knuth"
+      "hopper"
+    ])
+  ) ./home/wezterm.nix
   ++ lib.optional (lib.hasSuffix "-linux" host.system) ./home/linux.nix
   ++ lib.optional (builtins.elem host.name [
     "turing"
@@ -40,5 +50,6 @@
   ++ lib.optionals (host.name == "lovelace") [
     ./home/packages.nix
     ./home/ghostty.nix
-  ];
+  ]
+  ++ lib.optional (host.name == "hopper") ./home/packages.nix;
 }

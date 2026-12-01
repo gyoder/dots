@@ -24,6 +24,10 @@
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixos-apple-silicon = {
+      url = "github:nix-community/nixos-apple-silicon";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -75,6 +79,11 @@
           modules = [ ./iso.nix ];
         }).config.system.build.isoImage;
       packages.x86_64-linux.portable-usb = self.nixosConfigurations.portable.config.system.build.usbImage;
+
+      packages.aarch64-linux.hopper-iso = inputs.nixos-apple-silicon.lib.mkInstallerBootstrapCustom {
+        system = "aarch64-linux";
+        extraModules = [ (import ./hopper-iso.nix (hostArgs "hopper")) ];
+      };
 
       devShells = lib.genAttrs systems (
         system:
