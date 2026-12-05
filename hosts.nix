@@ -33,6 +33,13 @@
     };
   };
 
+  steammachine = {
+    user = "deck";
+    home = "/home/deck";
+    system = "x86_64-linux";
+    type = "home";
+  };
+
   dijkstra = {
     sshPrincipals = [ "t:dev" ];
     user = "grace";

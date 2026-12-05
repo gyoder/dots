@@ -63,13 +63,16 @@
 
       homeConfigurations = lib.mapAttrs (
         name: host:
+        let
+          hostModule = ./hosts + "/${name}.nix";
+        in
         inputs.home-manager.lib.homeManagerConfiguration {
           extraSpecialArgs = hostArgs name;
           pkgs = import nixpkgs {
             system = host.system;
             config.allowUnfree = true;
           };
-          modules = [ (./hosts + "/${name}.nix") ];
+          modules = [ (if builtins.pathExists hostModule then hostModule else ./home.nix) ];
         }
       ) (hostsOfType "home");
 

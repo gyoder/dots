@@ -15,12 +15,16 @@
     nix-direnv.enable = true;
   };
 
+  programs.tmux.terminal = lib.mkIf (host.name == "steammachine") (lib.mkForce "tmux-256color");
+
   imports = [
     ./home/base.nix
     ./home/shell.nix
-    ./home/ssh.nix
     ./home/helix.nix
     ./home/tmux.nix
+  ]
+  ++ lib.optionals (host.name != "steammachine") [
+    ./home/ssh.nix
     ./home/vim.nix
     ./home/vcs.nix
   ]
@@ -28,9 +32,10 @@
     !(builtins.elem host.name [
       "knuth"
       "hopper"
+      "steammachine"
     ])
   ) ./home/wezterm.nix
-  ++ lib.optional (lib.hasSuffix "-linux" host.system) ./home/linux.nix
+  ++ lib.optional (lib.hasSuffix "-linux" host.system && host.name != "steammachine") ./home/linux.nix
   ++ lib.optional (builtins.elem host.name [
     "turing"
     "cs.purdue.edu"

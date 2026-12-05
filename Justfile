@@ -12,6 +12,8 @@ rebuild:
             home-manager switch --flake .#cs.purdue.edu
         case vulcan 'vulcan.*'
             home-manager switch --flake .#vulcan
+        case steammachine 'steammachine.*'
+            home-manager switch --flake .#steammachine
         case '*'
             sudo nixos-rebuild switch --flake ".#"(hostname -s)
     end
