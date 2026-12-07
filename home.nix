@@ -20,11 +20,11 @@
   imports = [
     ./home/base.nix
     ./home/shell.nix
+    ./home/ssh.nix
     ./home/helix.nix
     ./home/tmux.nix
   ]
   ++ lib.optionals (host.name != "steammachine") [
-    ./home/ssh.nix
     ./home/vim.nix
     ./home/vcs.nix
   ]

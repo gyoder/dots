@@ -139,6 +139,7 @@ in
 
       "words.gay" = staticSite "/mnt/ext/git/www/private/words.gay/words.gay";
       "some.words.gay" = staticSite "/mnt/ext/git/www/private/words.gay/some.words.gay";
+      "beta.some.words.gay" = staticSite "/mnt/ext/git/www/private/words.gay/beta.some.words.gay";
       "little.words.gay" = staticSite "/mnt/ext/git/www/private/words.gay/little.words.gay";
 
       "gae.moe" = lib.recursiveUpdate (staticSite "/mnt/ext/git/www/private/gae.moe/main") {
